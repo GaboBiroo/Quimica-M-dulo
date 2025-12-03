@@ -201,9 +201,8 @@ Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para ma
 
 Para dúvidas, sugestões ou contribuições:
 
-- 📧 Email: [seu-email@exemplo.com]
-- 💼 LinkedIn: [seu-linkedin]
-- 🐙 GitHub: [seu-github]
+- 📧 Email: [Gabrielhrodrigues8@gmail.com]
+- 🐙 GitHub: [https://github.com/GaboBiroo]
 
 ---
 
