@@ -1,0 +1,703 @@
+/**
+ * Aplicação Principal - Visualizador de Estruturas Químicas
+ * Centro Universitário Módulo - Tema Branco
+ */
+
+// Estado da aplicação
+const state = {
+    elements: {},
+    selectedElement: null,
+    slot1: null,
+    slot2: null,
+    currentCompound: null,
+    is3D: false
+};
+
+// Visualizadores
+let atomVisualizer;
+let moleculeVisualizer;
+let threeVisualizer;
+
+// Inicialização
+document.addEventListener('DOMContentLoaded', async () => {
+    atomVisualizer = new AtomVisualizer('atomCanvas');
+    moleculeVisualizer = new MoleculeVisualizer('compoundCanvas');
+
+    await loadElements();
+    renderPeriodicTable();
+    setupEventListeners();
+});
+
+// Carregar elementos da API
+async function loadElements() {
+    try {
+        const response = await fetch('/api/elements');
+        state.elements = await response.json();
+    } catch (error) {
+        console.error('Erro ao carregar elementos:', error);
+    }
+}
+
+// Renderizar tabela periódica
+function renderPeriodicTable() {
+    const table = document.getElementById('periodicTable');
+    table.innerHTML = '';
+
+    const grid = Array(7).fill(null).map(() => Array(18).fill(null));
+
+    Object.values(state.elements).forEach(element => {
+        const row = element.period - 1;
+        const col = element.group - 1;
+        if (row >= 0 && row < 7 && col >= 0 && col < 18) {
+            grid[row][col] = element;
+        }
+    });
+
+    grid.forEach(row => {
+        row.forEach(element => {
+            if (element) {
+                const elementDiv = createElementDiv(element);
+                table.appendChild(elementDiv);
+            } else {
+                const emptyDiv = document.createElement('div');
+                emptyDiv.className = 'element-empty';
+                table.appendChild(emptyDiv);
+            }
+        });
+    });
+}
+
+// Criar div de elemento
+function createElementDiv(element) {
+    const div = document.createElement('div');
+    div.className = `element ${element.category}`;
+    div.dataset.symbol = element.symbol;
+
+    div.innerHTML = `
+        <span class="element-number">${element.number}</span>
+        <span class="element-symbol">${element.symbol}</span>
+        <span class="element-name">${element.name}</span>
+    `;
+
+    div.addEventListener('click', () => selectElement(element));
+
+    return div;
+}
+
+// Selecionar elemento
+async function selectElement(element) {
+    state.selectedElement = element;
+
+    displayElementInfo(element);
+
+    if (state.is3D && threeVisualizer) {
+        threeVisualizer.drawAtom(element);
+    } else {
+        atomVisualizer.stopAnimation();
+        atomVisualizer.startAnimation(element);
+    }
+
+    addToSlot(element);
+    updateElementSelection();
+
+    // Exibir dados biomédicos
+    await displayElementBiomedical(element.symbol);
+}
+
+// Exibir informações do elemento
+function displayElementInfo(element) {
+    const infoDiv = document.getElementById('elementInfo');
+
+    infoDiv.innerHTML = `
+        <div class="element-info fade-in">
+            <h2>${element.name}</h2>
+            <div class="symbol">${element.symbol}</div>
+            <div class="element-details">
+                <div class="detail-item">
+                    <div class="detail-label">Número Atômico</div>
+                    <div class="detail-value">${element.number}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Massa Atômica</div>
+                    <div class="detail-value">${element.mass.toFixed(3)}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Valência</div>
+                    <div class="detail-value">${element.valence.join(', ')}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Eletronegatividade</div>
+                    <div class="detail-value">${element.electronegativity || 'N/A'}</div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// Adicionar elemento ao slot
+function addToSlot(element) {
+    if (!state.slot1) {
+        state.slot1 = element;
+        updateSlot('slot1', element);
+    } else if (!state.slot2 && element.symbol !== state.slot1.symbol) {
+        state.slot2 = element;
+        updateSlot('slot2', element);
+    }
+
+    updateCombineButton();
+}
+
+// Atualizar slot visual
+function updateSlot(slotId, element) {
+    const slot = document.getElementById(slotId);
+    slot.classList.add('filled');
+    slot.innerHTML = `
+        <div class="symbol">${element.symbol}</div>
+        <div class="name">${element.name}</div>
+    `;
+}
+
+// Atualizar seleção visual
+function updateElementSelection() {
+    document.querySelectorAll('.element').forEach(el => {
+        el.classList.remove('selected');
+    });
+
+    if (state.slot1) {
+        const el1 = document.querySelector(`[data-symbol="${state.slot1.symbol}"]`);
+        if (el1) el1.classList.add('selected');
+    }
+
+    if (state.slot2) {
+        const el2 = document.querySelector(`[data-symbol="${state.slot2.symbol}"]`);
+        if (el2) el2.classList.add('selected');
+    }
+}
+
+// Atualizar botão de combinar
+function updateCombineButton() {
+    const btn = document.getElementById('combineBtn');
+    btn.disabled = !(state.slot1 && state.slot2);
+}
+
+// Combinar elementos
+async function combineElements() {
+    if (!state.slot1 || !state.slot2) return;
+
+    try {
+        const response = await fetch('/api/combine', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                element1: state.slot1.symbol,
+                element2: state.slot2.symbol
+            })
+        });
+
+        const compound = await response.json();
+
+        if (compound.error) {
+            displayError(compound.error);
+        } else {
+            state.currentCompound = compound;
+            displayCompound(compound);
+        }
+    } catch (error) {
+        console.error('Erro ao combinar elementos:', error);
+        displayError('Erro ao processar combinação');
+    }
+}
+
+// Exibir composto
+function displayCompound(compound) {
+    const resultDiv = document.getElementById('compoundResult');
+
+    const bondTypeLabel = {
+        'ionic': 'LIGAÇÃO IÔNICA',
+        'covalent': 'LIGAÇÃO COVALENTE',
+        'covalent-polar': 'LIGAÇÃO COVALENTE POLAR'
+    };
+
+    const knownBadge = compound.known
+        ? '<span class="tech-badge" style="background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #10b981;">✓ CONHECIDO</span>'
+        : '<span class="tech-badge" style="background: rgba(245, 158, 11, 0.2); border-color: #f59e0b; color: #f59e0b;">⚗️ TEÓRICO</span>';
+
+    resultDiv.innerHTML = `
+        <div class="compound-result fade-in">
+            <div class="compound-formula">${compound.formula}</div>
+            <div class="compound-name">${compound.name} ${knownBadge}</div>
+            <div class="bond-type">${bondTypeLabel[compound.bond_type] || compound.bond_type}</div>
+            <div class="compound-description">${compound.description}</div>
+        </div>
+    `;
+
+    if (typeof historyManager !== 'undefined') {
+        historyManager.save(compound);
+        document.getElementById('historyModule').style.display = 'block';
+        historyManager.render('historyPanel');
+    }
+
+    document.getElementById('shareBtn').style.display = 'inline-block';
+
+    moleculeVisualizer.animateCombination(compound, state.elements, () => {
+        console.log('Animação concluída');
+    });
+}
+
+// Exibir erro
+function displayError(message) {
+    const resultDiv = document.getElementById('compoundResult');
+    resultDiv.innerHTML = `
+        <div class="compound-result fade-in">
+            <p style="color: #ef4444; font-size: 1.2rem;">⚠️ ${message}</p>
+        </div>
+    `;
+}
+
+// Limpar seleção
+function clearSelection() {
+    state.slot1 = null;
+    state.slot2 = null;
+    state.currentCompound = null;
+
+    ['slot1', 'slot2'].forEach(slotId => {
+        const slot = document.getElementById(slotId);
+        slot.classList.remove('filled');
+        slot.innerHTML = '<span class="placeholder">[ VAZIO ]</span>';
+    });
+
+    document.getElementById('compoundResult').innerHTML = `
+        <p class="placeholder-message">Selecione dois elementos e combine-os</p>
+    `;
+
+    moleculeVisualizer.clear();
+    if (threeVisualizer) {
+        threeVisualizer.clear();
+    }
+    updateElementSelection();
+    updateCombineButton();
+
+    document.getElementById('shareBtn').style.display = 'none';
+}
+
+// Toggle 3D
+function toggle3DMode(enabled) {
+    state.is3D = enabled;
+
+    const canvas2D = document.getElementById('atomCanvas');
+    const canvas3D = document.getElementById('atom3DCanvas');
+    const toggle2D = document.getElementById('toggle2D');
+    const toggle3D = document.getElementById('toggle3D');
+
+    if (enabled) {
+        canvas2D.style.display = 'none';
+        canvas3D.style.display = 'block';
+        toggle2D.classList.remove('active');
+        toggle3D.classList.add('active');
+
+        if (typeof ThreeVisualizer !== 'undefined' && !threeVisualizer) {
+            threeVisualizer = new ThreeVisualizer('atom3DCanvas');
+        }
+
+        if (state.selectedElement && threeVisualizer) {
+            threeVisualizer.drawAtom(state.selectedElement);
+        }
+    } else {
+        canvas2D.style.display = 'block';
+        canvas3D.style.display = 'none';
+        toggle2D.classList.add('active');
+        toggle3D.classList.remove('active');
+
+        if (state.selectedElement) {
+            atomVisualizer.stopAnimation();
+            atomVisualizer.startAnimation(state.selectedElement);
+        }
+    }
+}
+
+// Carregar histórico
+window.loadHistoryItem = function (item) {
+    const compound = {
+        formula: item.formula,
+        name: item.name,
+        elements: item.elements,
+        bond_type: item.bondType,
+        known: true
+    };
+
+    state.currentCompound = compound;
+    displayCompound(compound);
+};
+
+// Carregar compartilhado
+window.loadSharedCompound = function (compound) {
+    state.currentCompound = compound;
+    displayCompound(compound);
+};
+
+// Event listeners
+function setupEventListeners() {
+    document.getElementById('combineBtn').addEventListener('click', combineElements);
+    document.getElementById('clearBtn').addEventListener('click', clearSelection);
+
+    document.getElementById('shareBtn').addEventListener('click', () => {
+        if (state.currentCompound && typeof shareManager !== 'undefined') {
+            shareManager.showShareModal(state.currentCompound);
+        }
+    });
+}
+// Buscar dados biomédicos de um elemento
+async function fetchElementBiomedical(symbol) {
+    try {
+        const response = await fetch(`/api/element/${symbol}/biomedical`);
+        if (response.ok) {
+            return await response.json();
+        }
+    } catch (error) {
+        console.error('Erro ao buscar dados biomédicos:', error);
+    }
+    return null;
+}
+
+// Buscar dados biomédicos de um composto
+async function fetchCompoundBiomedical(formula) {
+    try {
+        const response = await fetch(`/api/compound/${formula}/biomedical`);
+        if (response.ok) {
+            return await response.json();
+        }
+    } catch (error) {
+        console.error('Erro ao buscar dados biomédicos:', error);
+    }
+    return null;
+}
+
+// Exibir dados biomédicos de elemento
+async function displayElementBiomedical(symbol) {
+    const bioData = await fetchElementBiomedical(symbol);
+    if (!bioData) return;
+
+    const infoDiv = document.getElementById('elementInfo');
+    if (!infoDiv) return;
+
+    const bioSection = `
+        <div class="biomedical-info" style="margin-top: 20px; padding: 15px; background: rgba(0,168,89,0.05); border-radius: 8px; border-left: 4px solid #00A859;">
+            <h4 style="color: #00A859; margin: 0 0 10px 0;">📊 Informações Biomédicas</h4>
+            <div style="font-size: 14px; line-height: 1.6;">
+                <p><strong>Uso Farmacêutico:</strong> ${bioData.pharma_use || 'N/A'}</p>
+                <p><strong>Uso Biomédico:</strong> ${bioData.bio_use || 'N/A'}</p>
+                ${bioData.examples && bioData.examples.length > 0 ? `
+                    <p><strong>Exemplos:</strong></p>
+                    <ul style="margin: 5px 0; padding-left: 20px;">
+                        ${bioData.examples.map(ex => `<li>${ex}</li>`).join('')}
+                    </ul>
+                ` : ''}
+            </div>
+        </div>
+    `;
+
+    // Adicionar seção biomédica ao info do elemento
+    const existingBio = infoDiv.querySelector('.biomedical-info');
+    if (existingBio) {
+        existingBio.remove();
+    }
+    infoDiv.insertAdjacentHTML('beforeend', bioSection);
+}
+
+// Exibir dados biomédicos de composto
+async function displayCompoundBiomedical(formula) {
+    const bioData = await fetchCompoundBiomedical(formula);
+    if (!bioData) return;
+
+    const resultDiv = document.getElementById('compoundResult');
+    if (!resultDiv) return;
+
+    let bioSection = '';
+
+    if (bioData.detailed) {
+        // Composto detalhado (farmacêutico ou biomédico)
+        const badgeColor = bioData.priority === 'pharma' ? '#FF6B6B' : '#4ECDC4';
+        const badgeText = bioData.priority === 'pharma' ? '💊 Farmacêutico' : '🧬 Biomédico';
+
+        bioSection = `
+            <div class="biomedical-detailed" style="margin-top: 20px; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                    <span style="background: ${badgeColor}; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">${badgeText}</span>
+                    <h3 style="margin: 0; color: #003D5B;">${bioData.name}</h3>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; font-size: 14px;">
+                    <div>
+                        <p style="margin: 0 0 5px 0; color: #6C757D; font-weight: 600;">Categoria:</p>
+                        <p style="margin: 0;">${bioData.category || 'N/A'}</p>
+                    </div>
+                    
+                    <div>
+                        <p style="margin: 0 0 5px 0; color: #6C757D; font-weight: 600;">Dosagem:</p>
+                        <p style="margin: 0;">${bioData.dosage || 'N/A'}</p>
+                    </div>
+                    
+                    <div>
+                        <p style="margin: 0 0 5px 0; color: #6C757D; font-weight: 600;">Administração:</p>
+                        <p style="margin: 0;">${bioData.administration || 'N/A'}</p>
+                    </div>
+                </div>
+
+                ${bioData.uses && bioData.uses.length > 0 ? `
+                    <div style="margin-top: 15px;">
+                        <p style="margin: 0 0 8px 0; color: #6C757D; font-weight: 600;">Usos Clínicos:</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            ${bioData.uses.map(use => `<span style="background: #E8F5E9; color: #2E7D32; padding: 4px 10px; border-radius: 6px; font-size: 13px;">${use}</span>`).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                ${bioData.contraindications ? `
+                    <div style="margin-top: 15px; padding: 12px; background: #FFF3E0; border-radius: 8px; border-left: 4px solid #FF9800;">
+                        <p style="margin: 0 0 5px 0; color: #E65100; font-weight: 600;">⚠️ Contraindicações:</p>
+                        <p style="margin: 0; font-size: 13px;">${bioData.contraindications}</p>
+                    </div>
+                ` : ''}
+
+                ${bioData.safety ? `
+                    <div style="margin-top: 10px; padding: 12px; background: #FFEBEE; border-radius: 8px; border-left: 4px solid #F44336;">
+                        <p style="margin: 0 0 5px 0; color: #C62828; font-weight: 600;">🛡️ Segurança:</p>
+                        <p style="margin: 0; font-size: 13px;">${bioData.safety}</p>
+                    </div>
+                ` : ''}
+
+                ${bioData.mechanism ? `
+                    <div style="margin-top: 10px; padding: 12px; background: #E3F2FD; border-radius: 8px; border-left: 4px solid #2196F3;">
+                        <p style="margin: 0 0 5px 0; color: #1565C0; font-weight: 600;">⚙️ Mecanismo de Ação:</p>
+                        <p style="margin: 0; font-size: 13px;">${bioData.mechanism}</p>
+                    </div>
+                ` : ''}
+            </div>
+        `;
+    } else {
+        // Composto básico
+        bioSection = `
+            <div class="biomedical-basic" style="margin-top: 20px; padding: 15px; background: rgba(0,168,89,0.05); border-radius: 8px; border-left: 4px solid #00A859;">
+                <h4 style="color: #00A859; margin: 0 0 10px 0;">📊 Informações Biomédicas</h4>
+                <div style="font-size: 14px; line-height: 1.6;">
+                    ${bioData.uses && bioData.uses.length > 0 ? `
+                        <p><strong>Usos:</strong></p>
+                        <ul style="margin: 5px 0; padding-left: 20px;">
+                            ${bioData.uses.map(use => `<li>${use}</li>`).join('')}
+                        </ul>
+                    ` : ''}
+                    ${bioData.examples && bioData.examples.length > 0 ? `
+                        <p><strong>Exemplos:</strong></p>
+                        <ul style="margin: 5px 0; padding-left: 20px;">
+                            ${bioData.examples.map(ex => `<li>${ex}</li>`).join('')}
+                        </ul>
+                    ` : ''}
+                </div>
+            </div>
+        if (state.selectedElement && threeVisualizer) {
+            threeVisualizer.drawAtom(state.selectedElement);
+        }
+    } else {
+        canvas2D.style.display = 'block';
+        canvas3D.style.display = 'none';
+        toggle2D.classList.add('active');
+        toggle3D.classList.remove('active');
+
+        if (state.selectedElement) {
+            atomVisualizer.stopAnimation();
+            atomVisualizer.startAnimation(state.selectedElement);
+        }
+    }
+}
+
+// Carregar histórico
+window.loadHistoryItem = function (item) {
+    const compound = {
+        formula: item.formula,
+        name: item.name,
+        elements: item.elements,
+        bond_type: item.bondType,
+        known: true
+    };
+
+    state.currentCompound = compound;
+    displayCompound(compound);
+};
+
+// Carregar compartilhado
+window.loadSharedCompound = function (compound) {
+    state.currentCompound = compound;
+    displayCompound(compound);
+};
+
+// Event listeners
+function setupEventListeners() {
+    document.getElementById('combineBtn').addEventListener('click', combineElements);
+    document.getElementById('clearBtn').addEventListener('click', clearSelection);
+
+    document.getElementById('shareBtn').addEventListener('click', () => {
+        if (state.currentCompound && typeof shareManager !== 'undefined') {
+            shareManager.showShareModal(state.currentCompound);
+        }
+    });
+}
+// Buscar dados biomédicos de um elemento
+async function fetchElementBiomedical(symbol) {
+    try {
+        const response = await fetch(`/ api / element / ${ symbol }/biomedical`);
+        if (response.ok) {
+            return await response.json();
+        }
+    } catch (error) {
+        console.error('Erro ao buscar dados biomédicos:', error);
+    }
+    return null;
+}
+
+// Buscar dados biomédicos de um composto
+async function fetchCompoundBiomedical(formula) {
+    try {
+        const response = await fetch(`/api/compound/${formula}/biomedical`);
+        if (response.ok) {
+            return await response.json();
+        }
+    } catch (error) {
+        console.error('Erro ao buscar dados biomédicos:', error);
+    }
+    return null;
+}
+
+// Exibir dados biomédicos de elemento
+async function displayElementBiomedical(symbol) {
+    const bioData = await fetchElementBiomedical(symbol);
+    if (!bioData) return;
+
+    const infoDiv = document.getElementById('elementInfo');
+    if (!infoDiv) return;
+
+    const bioSection = `
+        <div class="biomedical-info" style="margin-top: 20px; padding: 15px; background: rgba(0,168,89,0.05); border-radius: 8px; border-left: 4px solid #00A859;">
+            <h4 style="color: #00A859; margin: 0 0 10px 0;">📊 Informações Biomédicas</h4>
+            <div style="font-size: 14px; line-height: 1.6;">
+                <p><strong>Uso Farmacêutico:</strong> ${bioData.pharma_use || 'N/A'}</p>
+                <p><strong>Uso Biomédico:</strong> ${bioData.bio_use || 'N/A'}</p>
+                ${bioData.examples && bioData.examples.length > 0 ? `
+                    <p><strong>Exemplos:</strong></p>
+                    <ul style="margin: 5px 0; padding-left: 20px;">
+                        ${bioData.examples.map(ex => `<li>${ex}</li>`).join('')}
+                    </ul>
+                ` : ''}
+            </div>
+        </div>
+    `;
+
+    // Adicionar seção biomédica ao info do elemento
+    const existingBio = infoDiv.querySelector('.biomedical-info');
+    if (existingBio) {
+        existingBio.remove();
+    }
+    infoDiv.insertAdjacentHTML('beforeend', bioSection);
+}
+
+// Exibir dados biomédicos de composto
+async function displayCompoundBiomedical(formula) {
+    const bioData = await fetchCompoundBiomedical(formula);
+    if (!bioData) return;
+
+    const resultDiv = document.getElementById('compoundResult');
+    if (!resultDiv) return;
+
+    let bioSection = '';
+
+    if (bioData.detailed) {
+        // Composto detalhado (farmacêutico ou biomédico)
+        const badgeColor = bioData.priority === 'pharma' ? '#FF6B6B' : '#4ECDC4';
+        const badgeText = bioData.priority === 'pharma' ? '💊 Farmacêutico' : '🧬 Biomédico';
+
+        bioSection = `
+            <div class="biomedical-detailed" style="margin-top: 20px; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                    <span style="background: ${badgeColor}; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">${badgeText}</span>
+                    <h3 style="margin: 0; color: #003D5B;">${bioData.name}</h3>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; font-size: 14px;">
+                    <div>
+                        <p style="margin: 0 0 5px 0; color: #6C757D; font-weight: 600;">Categoria:</p>
+                        <p style="margin: 0;">${bioData.category || 'N/A'}</p>
+                    </div>
+                    
+                    <div>
+                        <p style="margin: 0 0 5px 0; color: #6C757D; font-weight: 600;">Dosagem:</p>
+                        <p style="margin: 0;">${bioData.dosage || 'N/A'}</p>
+                    </div>
+                    
+                    <div>
+                        <p style="margin: 0 0 5px 0; color: #6C757D; font-weight: 600;">Administração:</p>
+                        <p style="margin: 0;">${bioData.administration || 'N/A'}</p>
+                    </div>
+                </div>
+
+                ${bioData.uses && bioData.uses.length > 0 ? `
+                    <div style="margin-top: 15px;">
+                        <p style="margin: 0 0 8px 0; color: #6C757D; font-weight: 600;">Usos Clínicos:</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            ${bioData.uses.map(use => `<span style="background: #E8F5E9; color: #2E7D32; padding: 4px 10px; border-radius: 6px; font-size: 13px;">${use}</span>`).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                ${bioData.contraindications ? `
+                    <div style="margin-top: 15px; padding: 12px; background: #FFF3E0; border-radius: 8px; border-left: 4px solid #FF9800;">
+                        <p style="margin: 0 0 5px 0; color: #E65100; font-weight: 600;">⚠️ Contraindicações:</p>
+                        <p style="margin: 0; font-size: 13px;">${bioData.contraindications}</p>
+                    </div>
+                ` : ''}
+
+                ${bioData.safety ? `
+                    <div style="margin-top: 10px; padding: 12px; background: #FFEBEE; border-radius: 8px; border-left: 4px solid #F44336;">
+                        <p style="margin: 0 0 5px 0; color: #C62828; font-weight: 600;">🛡️ Segurança:</p>
+                        <p style="margin: 0; font-size: 13px;">${bioData.safety}</p>
+                    </div>
+                ` : ''}
+
+                ${bioData.mechanism ? `
+                    <div style="margin-top: 10px; padding: 12px; background: #E3F2FD; border-radius: 8px; border-left: 4px solid #2196F3;">
+                        <p style="margin: 0 0 5px 0; color: #1565C0; font-weight: 600;">⚙️ Mecanismo de Ação:</p>
+                        <p style="margin: 0; font-size: 13px;">${bioData.mechanism}</p>
+                    </div>
+                ` : ''}
+            </div>
+        `;
+    } else {
+        // Composto básico
+        bioSection = `
+            <div class="biomedical-basic" style="margin-top: 20px; padding: 15px; background: rgba(0,168,89,0.05); border-radius: 8px; border-left: 4px solid #00A859;">
+                <h4 style="color: #00A859; margin: 0 0 10px 0;">📊 Informações Biomédicas</h4>
+                <div style="font-size: 14px; line-height: 1.6;">
+                    ${bioData.uses && bioData.uses.length > 0 ? `
+                        <p><strong>Usos:</strong></p>
+                        <ul style="margin: 5px 0; padding-left: 20px;">
+                            ${bioData.uses.map(use => `<li>${use}</li>`).join('')}
+                        </ul>
+                    ` : ''}
+                    ${bioData.examples && bioData.examples.length > 0 ? `
+                        <p><strong>Exemplos:</strong></p>
+                        <ul style="margin: 5px 0; padding-left: 20px;">
+                            ${bioData.examples.map(ex => `<li>${ex}</li>`).join('')}
+                        </ul>
+                    ` : ''}
+                </div>
+            </div>
+        `;
+    }
+
+    // Adicionar seção biomédica ao resultado
+    const existingBio = resultDiv.querySelector('.biomedical-detailed, .biomedical-basic');
+    if (existingBio) {
+        existingBio.remove();
+    }
+    resultDiv.insertAdjacentHTML('beforeend', bioSection);
+}

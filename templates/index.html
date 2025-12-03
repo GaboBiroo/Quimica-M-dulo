@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador Químico | Centro Universitário Módulo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="/static/css/canvas-ampliado.css">
+
+    <style>
+        .animated-logo {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .logo-star-glow {
+            animation: pulse-green-strong 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-green-strong {
+
+            0%,
+            100% {
+                opacity: 0.4;
+                filter: drop-shadow(0 0 2px #B2D235);
+            }
+
+            50% {
+                opacity: 1;
+                filter: drop-shadow(0 0 8px #B2D235) drop-shadow(0 0 12px #B2D235);
+            }
+        }
+
+        .logo-text {
+            font-family: 'Google Sans', sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="antigravity-bg"><canvas id="particleCanvas"></canvas></div>
+
+    <div class="content-wrapper">
+        <header class="minimal-header">
+            <div class="animated-logo">
+                <svg width="200" height="80" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+                    <g class="logo-star-glow">
+                        <path d="M 30 8 L 35 28 L 56 28 L 40 40 L 46 60 L 30 48 L 14 60 L 20 40 L 4 28 L 25 28 Z"
+                            fill="none" stroke="#B2D235" stroke-width="4.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </g>
+                    <text x="70" y="35" class="logo-text" font-size="26" font-weight="700" fill="#003D5B">Módulo</text>
+                    <text x="70" y="50" class="logo-text" font-size="11" font-weight="400" fill="#6C757D">Centro</text>
+                    <text x="70" y="63" class="logo-text" font-size="11" font-weight="400"
+                        fill="#6C757D">Universitário</text>
+                </svg>
+            </div>
+            <h1>Visualizador de Estruturas Químicas</h1>
+            <p>Explore elementos e descubra compostos de forma interativa</p>
+        </header>
+
+        <section class="periodic-section">
+            <div class="section-header">
+                <h2>Tabela Periódica Interativa</h2>
+                <p>Clique em um elemento para visualizar sua estrutura atômica</p>
+            </div>
+            <div id="periodicTable" class="periodic-table"></div>
+        </section>
+
+        <section class="interaction-section">
+            <div class="visualizer-card">
+                <h3 class="card-title">Elemento Selecionado</h3>
+                <div id="elementInfo">
+                    <p class="placeholder-message">Selecione um elemento da tabela</p>
+                </div>
+                <canvas id="atomCanvas"></canvas>
+            </div>
+
+            <div class="combiner-card">
+                <h3 class="card-title">Combinar Elementos</h3>
+                <div class="selected-elements">
+                    <div class="selected-element-box" id="slot1" data-slot="Elemento 1">
+                        <span class="placeholder">[ VAZIO ]</span>
+                    </div>
+                    <div class="selected-element-box" id="slot2" data-slot="Elemento 2">
+                        <span class="placeholder">[ VAZIO ]</span>
+                    </div>
+                </div>
+                <button class="combine-button" id="combineBtn" disabled>
+                    <span>▸ COMBINAR</span>
+                </button>
+                <button class="clear-button" id="clearBtn">× LIMPAR</button>
+            </div>
+        </section>
+
+        <section class="result-section">
+            <h3 class="section-title">Composto Resultante</h3>
+            <div id="compoundResult">
+                <p class="placeholder-message">Selecione dois elementos e combine-os</p>
+            </div>
+            <canvas id="compoundCanvas"></canvas>
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <button id="shareBtn" class="clear-button" style="max-width: 300px; display: none;">🔗
+                    COMPARTILHAR</button>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p><strong>Centro Universitário Módulo</strong> | Caraguatatuba, SP</p>
+            <p style="margin-top: 0.5rem;">Desenvolvido por <strong>Gabriel H. Rodrigues</strong> - ADS</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/particles.js"></script>
+    <script src="/static/js/history.js"></script>
+    <script src="/static/js/share.js"></script>
+    <script src="/static/js/visualizer.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>

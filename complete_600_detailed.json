@@ -1,0 +1,807 @@
+{
+  "pharma": {
+    "C9H8O4": {
+      "formula": "C9H8O4",
+      "name": "AAS",
+      "category": "Antiagregante",
+      "uses": [
+        "Prevenção CV",
+        "Analgesia",
+        "Antipirético"
+      ],
+      "dosage": "75-325mg/dia",
+      "administration": "Oral",
+      "contraindications": "Úlcera ativa, hemofilia",
+      "safety": "Sangramento, úlcera",
+      "mechanism": "Inibição COX-1 irreversível"
+    },
+    "C16H14ClNO2": {
+      "formula": "C16H14ClNO2",
+      "name": "Clopidogrel",
+      "category": "Antiagregante",
+      "uses": [
+        "SCA",
+        "Pós-stent",
+        "AVC"
+      ],
+      "dosage": "75mg/dia",
+      "administration": "Oral",
+      "contraindications": "Sangramento ativo",
+      "safety": "Sangramento, TTP",
+      "mechanism": "Bloqueio P2Y12"
+    },
+    "C22H23FN6O4S": {
+      "formula": "C22H23FN6O4S",
+      "name": "Ticagrelor",
+      "category": "Antiagregante",
+      "uses": [
+        "SCA",
+        "Pós-IAM"
+      ],
+      "dosage": "90mg 12/12h",
+      "administration": "Oral",
+      "contraindications": "Sangramento, hepatopatia",
+      "safety": "Sangramento, dispneia",
+      "mechanism": "Bloqueio P2Y12 reversível"
+    },
+    "C20H19ClFNO5S": {
+      "formula": "C20H19ClFNO5S",
+      "name": "Prasugrel",
+      "category": "Antiagregante",
+      "uses": [
+        "SCA com ICP"
+      ],
+      "dosage": "10mg/dia",
+      "administration": "Oral",
+      "contraindications": "AVC prévio, >75 anos",
+      "safety": "Sangramento",
+      "mechanism": "Bloqueio P2Y12"
+    },
+    "C19H16O4": {
+      "formula": "C19H16O4",
+      "name": "Varfarina",
+      "category": "Anticoagulante",
+      "uses": [
+        "FA",
+        "TEV",
+        "Prótese valvar"
+      ],
+      "dosage": "2-10mg/dia (INR 2-3)",
+      "administration": "Oral",
+      "contraindications": "Gravidez, sangramento",
+      "safety": "Sangramento, teratogênico",
+      "mechanism": "Inibição vit K epóxido redutase"
+    },
+    "C25H25N7O3": {
+      "formula": "C25H25N7O3",
+      "name": "Dabigatrana",
+      "category": "DOAC",
+      "uses": [
+        "FA não-valvar",
+        "TEV"
+      ],
+      "dosage": "150mg 12/12h",
+      "administration": "Oral",
+      "contraindications": "Prótese valvar, IRC grave",
+      "safety": "Sangramento, dispepsia",
+      "mechanism": "Inibição direta trombina"
+    },
+    "C19H17ClN2O5S": {
+      "formula": "C19H17ClN2O5S",
+      "name": "Rivaroxabana",
+      "category": "DOAC",
+      "uses": [
+        "FA",
+        "TEV"
+      ],
+      "dosage": "20mg/dia",
+      "administration": "Oral",
+      "contraindications": "IRC grave, sangramento",
+      "safety": "Sangramento",
+      "mechanism": "Inibição fator Xa"
+    },
+    "C25H23N5O4": {
+      "formula": "C25H23N5O4",
+      "name": "Apixabana",
+      "category": "DOAC",
+      "uses": [
+        "FA",
+        "TEV"
+      ],
+      "dosage": "5mg 12/12h",
+      "administration": "Oral",
+      "contraindications": "Sangramento ativo",
+      "safety": "Sangramento",
+      "mechanism": "Inibição fator Xa"
+    },
+    "C24H30ClN3O4": {
+      "formula": "C24H30ClN3O4",
+      "name": "Edoxabana",
+      "category": "DOAC",
+      "uses": [
+        "FA",
+        "TEV"
+      ],
+      "dosage": "60mg/dia",
+      "administration": "Oral",
+      "contraindications": "IRC grave",
+      "safety": "Sangramento",
+      "mechanism": "Inibição fator Xa"
+    },
+    "C12H19NO8S": {
+      "formula": "C12H19NO8S",
+      "name": "Heparina",
+      "category": "Anticoagulante",
+      "uses": [
+        "TEV",
+        "SCA"
+      ],
+      "dosage": "80U/kg bolus + 18U/kg/h",
+      "administration": "IV, SC",
+      "contraindications": "Sangramento, TIH",
+      "safety": "Sangramento, TIH",
+      "mechanism": "Potencialização antitrombina"
+    },
+    "C14H22N2O3": {
+      "formula": "C14H22N2O3",
+      "name": "Atenolol",
+      "category": "Beta-bloqueador",
+      "uses": [
+        "HAS",
+        "Angina",
+        "Pós-IAM"
+      ],
+      "dosage": "25-100mg/dia",
+      "administration": "Oral",
+      "contraindications": "Asma, bloqueio AV",
+      "safety": "Bradicardia, broncoespasmo",
+      "mechanism": "Bloqueio β1 seletivo"
+    },
+    "C15H25NO3": {
+      "formula": "C15H25NO3",
+      "name": "Metoprolol",
+      "category": "Beta-bloqueador",
+      "uses": [
+        "HAS",
+        "ICC",
+        "IAM"
+      ],
+      "dosage": "50-200mg/dia",
+      "administration": "Oral, IV",
+      "contraindications": "Bloqueio AV, asma",
+      "safety": "Bradicardia, fadiga",
+      "mechanism": "Bloqueio β1"
+    },
+    "C18H29NO3": {
+      "formula": "C18H29NO3",
+      "name": "Carvedilol",
+      "category": "Beta-bloqueador",
+      "uses": [
+        "ICC",
+        "HAS"
+      ],
+      "dosage": "3,125-25mg 12/12h",
+      "administration": "Oral",
+      "contraindications": "ICC descompensada",
+      "safety": "Hipotensão",
+      "mechanism": "Bloqueio β + α1"
+    },
+    "C18H31NO4": {
+      "formula": "C18H31NO4",
+      "name": "Bisoprolol",
+      "category": "Beta-bloqueador",
+      "uses": [
+        "ICC",
+        "HAS"
+      ],
+      "dosage": "2,5-10mg/dia",
+      "administration": "Oral",
+      "contraindications": "Bloqueio AV",
+      "safety": "Bradicardia",
+      "mechanism": "Bloqueio β1 seletivo"
+    },
+    "C16H21NO2": {
+      "formula": "C16H21NO2",
+      "name": "Propranolol",
+      "category": "Beta-bloqueador",
+      "uses": [
+        "HAS",
+        "Tremor",
+        "Enxaqueca"
+      ],
+      "dosage": "40-320mg/dia",
+      "administration": "Oral, IV",
+      "contraindications": "Asma, bloqueio AV",
+      "safety": "Broncoespasmo",
+      "mechanism": "Bloqueio β não-seletivo"
+    },
+    "C22H25F2NO4": {
+      "formula": "C22H25F2NO4",
+      "name": "Nebivolol",
+      "category": "Beta-bloqueador",
+      "uses": [
+        "HAS",
+        "ICC"
+      ],
+      "dosage": "5-10mg/dia",
+      "administration": "Oral",
+      "contraindications": "Bloqueio AV",
+      "safety": "Bradicardia",
+      "mechanism": "Bloqueio β1 + liberação NO"
+    },
+    "C19H24N2O3": {
+      "formula": "C19H24N2O3",
+      "name": "Labetalol",
+      "category": "Beta-bloqueador",
+      "uses": [
+        "HAS",
+        "Pré-eclâmpsia"
+      ],
+      "dosage": "200-800mg 12/12h",
+      "administration": "Oral, IV",
+      "contraindications": "Asma, bloqueio AV",
+      "safety": "Hipotensão ortostática",
+      "mechanism": "Bloqueio β + α"
+    },
+    "C12H20N2O3S": {
+      "formula": "C12H20N2O3S",
+      "name": "Sotalol",
+      "category": "Antiarrítmico",
+      "uses": [
+        "FA",
+        "TV"
+      ],
+      "dosage": "80-160mg 12/12h",
+      "administration": "Oral",
+      "contraindications": "QTc >500ms, asma",
+      "safety": "Torsades, bradicardia",
+      "mechanism": "Bloqueio β + canais K+"
+    },
+    "C20H28N2O5": {
+      "formula": "C20H28N2O5",
+      "name": "Enalapril",
+      "category": "IECA",
+      "uses": [
+        "HAS",
+        "ICC",
+        "Nefropatia"
+      ],
+      "dosage": "5-40mg/dia",
+      "administration": "Oral",
+      "contraindications": "Gravidez, angioedema",
+      "safety": "Tosse, hipercalemia",
+      "mechanism": "Inibição ECA"
+    },
+    "C23H32N2O5": {
+      "formula": "C23H32N2O5",
+      "name": "Ramipril",
+      "category": "IECA",
+      "uses": [
+        "HAS",
+        "ICC",
+        "Pós-IAM"
+      ],
+      "dosage": "2,5-10mg/dia",
+      "administration": "Oral",
+      "contraindications": "Gravidez",
+      "safety": "Tosse, hipercalemia",
+      "mechanism": "Inibição ECA"
+    },
+    "C9H15NO3S": {
+      "formula": "C9H15NO3S",
+      "name": "Captopril",
+      "category": "IECA",
+      "uses": [
+        "HAS",
+        "ICC",
+        "Crise hipertensiva"
+      ],
+      "dosage": "25-150mg/dia",
+      "administration": "Oral, SL",
+      "contraindications": "Gravidez",
+      "safety": "Tosse, rash",
+      "mechanism": "Inibição ECA"
+    },
+    "C21H31NO5": {
+      "formula": "C21H31NO5",
+      "name": "Lisinopril",
+      "category": "IECA",
+      "uses": [
+        "HAS",
+        "ICC",
+        "Pós-IAM"
+      ],
+      "dosage": "10-40mg/dia",
+      "administration": "Oral",
+      "contraindications": "Gravidez",
+      "safety": "Tosse, hipercalemia",
+      "mechanism": "Inibição ECA"
+    },
+    "C19H31NO5": {
+      "formula": "C19H31NO5",
+      "name": "Perindopril",
+      "category": "IECA",
+      "uses": [
+        "HAS",
+        "ICC"
+      ],
+      "dosage": "4-8mg/dia",
+      "administration": "Oral",
+      "contraindications": "Gravidez",
+      "safety": "Tosse",
+      "mechanism": "Inibição ECA"
+    },
+    "C25H36N2O5": {
+      "formula": "C25H36N2O5",
+      "name": "Quinapril",
+      "category": "IECA",
+      "uses": [
+        "HAS",
+        "ICC"
+      ],
+      "dosage": "10-80mg/dia",
+      "administration": "Oral",
+      "contraindications": "Gravidez",
+      "safety": "Tosse, hipercalemia",
+      "mechanism": "Inibição ECA"
+    },
+    "C24H34N2O5": {
+      "formula": "C24H34N2O5",
+      "name": "Trandolapril",
+      "category": "IECA",
+      "uses": [
+        "HAS",
+        "Pós-IAM"
+      ],
+      "dosage": "1-4mg/dia",
+      "administration": "Oral",
+      "contraindications": "Gravidez",
+      "safety": "Tosse",
+      "mechanism": "Inibição ECA"
+    },
+    "C30H46NO7P": {
+      "formula": "C30H46NO7P",
+      "name": "Fosinopril",
+      "category": "IECA",
+      "uses": [
+        "HAS",
+        "ICC"
+      ],
+      "dosage": "10-40mg/dia",
+      "administration": "Oral",
+      "contraindications": "Gravidez",
+      "safety": "Tosse, hipercalemia",
+      "mechanism": "Inibição ECA"
+    },
+    "C24H29N5O3": {
+      "formula": "C24H29N5O3",
+      "name": "Valsartana",
+      "category": "BRA",
+      "uses": [
+        "HAS",
+        "ICC",
+        "Pós-IAM"
+      ],
+      "dosage": "80-320mg/dia",
+      "administration": "Oral",
+      "contraindications": "Gravidez",
+      "safety": "Hipercalemia",
+      "mechanism": "Bloqueio AT1"
+    },
+    "C25H28N6O3": {
+      "formula": "C25H28N6O3",
+      "name": "Irbesartana",
+      "category": "BRA",
+      "uses": [
+        "HAS",
+        "Nefropatia diabética"
+      ],
+      "dosage": "150-300mg/dia",
+      "administration": "Oral",
+      "contraindications": "Gravidez",
+      "safety": "Hipercalemia",
+      "mechanism": "Bloqueio AT1"
+    },
+    "C24H20N6O3": {
+      "formula": "C24H20N6O3",
+      "name": "Candesartana",
+      "category": "BRA",
+      "uses": [
+        "HAS",
+        "ICC"
+      ],
+      "dosage": "8-32mg/dia",
+      "administration": "Oral",
+      "contraindications": "Gravidez",
+      "safety": "Hipercalemia",
+      "mechanism": "Bloqueio AT1"
+    },
+    "C33H30N4O2": {
+      "formula": "C33H30N4O2",
+      "name": "Telmisartana",
+      "category": "BRA",
+      "uses": [
+        "HAS"
+      ],
+      "dosage": "40-80mg/dia",
+      "administration": "Oral",
+      "contraindications": "Gravidez",
+      "safety": "Hipercalemia",
+      "mechanism": "Bloqueio AT1"
+    },
+    "C29H30N6O6": {
+      "formula": "C29H30N6O6",
+      "name": "Olmesartana",
+      "category": "BRA",
+      "uses": [
+        "HAS"
+      ],
+      "dosage": "20-40mg/dia",
+      "administration": "Oral",
+      "contraindications": "Gravidez",
+      "safety": "Enteropatia sprue-like",
+      "mechanism": "Bloqueio AT1"
+    },
+    "C23H25N5O3": {
+      "formula": "C23H25N5O3",
+      "name": "Eprosartana",
+      "category": "BRA",
+      "uses": [
+        "HAS"
+      ],
+      "dosage": "600mg/dia",
+      "administration": "Oral",
+      "contraindications": "Gravidez",
+      "safety": "Hipercalemia",
+      "mechanism": "Bloqueio AT1"
+    },
+    "C24H32N4O4": {
+      "formula": "C24H32N4O4",
+      "name": "Azilsartana",
+      "category": "BRA",
+      "uses": [
+        "HAS"
+      ],
+      "dosage": "40-80mg/dia",
+      "administration": "Oral",
+      "contraindications": "Gravidez",
+      "safety": "Hipercalemia",
+      "mechanism": "Bloqueio AT1"
+    },
+    "C20H25ClN2O5": {
+      "formula": "C20H25ClN2O5",
+      "name": "Anlodipino",
+      "category": "BCC",
+      "uses": [
+        "HAS",
+        "Angina"
+      ],
+      "dosage": "5-10mg/dia",
+      "administration": "Oral",
+      "contraindications": "Estenose aórtica",
+      "safety": "Edema periférico",
+      "mechanism": "Bloqueio Ca²⁺ tipo L"
+    },
+    "C27H38N2O4": {
+      "formula": "C27H38N2O4",
+      "name": "Verapamil",
+      "category": "BCC",
+      "uses": [
+        "HAS",
+        "Angina",
+        "Arritmias"
+      ],
+      "dosage": "120-480mg/dia",
+      "administration": "Oral, IV",
+      "contraindications": "Bloqueio AV, ICC",
+      "safety": "Constipação, bradicardia",
+      "mechanism": "Bloqueio Ca²⁺"
+    },
+    "C22H26N2O4S": {
+      "formula": "C22H26N2O4S",
+      "name": "Diltiazem",
+      "category": "BCC",
+      "uses": [
+        "HAS",
+        "Angina",
+        "FA"
+      ],
+      "dosage": "120-360mg/dia",
+      "administration": "Oral, IV",
+      "contraindications": "Bloqueio AV",
+      "safety": "Bradicardia",
+      "mechanism": "Bloqueio Ca²⁺"
+    },
+    "C17H18N2O6": {
+      "formula": "C17H18N2O6",
+      "name": "Nifedipino",
+      "category": "BCC",
+      "uses": [
+        "HAS",
+        "Angina"
+      ],
+      "dosage": "30-90mg/dia",
+      "administration": "Oral",
+      "contraindications": "IAM agudo",
+      "safety": "Cefaleia, edema",
+      "mechanism": "Bloqueio Ca²⁺ tipo L"
+    },
+    "C18H19Cl2NO4": {
+      "formula": "C18H19Cl2NO4",
+      "name": "Felodipino",
+      "category": "BCC",
+      "uses": [
+        "HAS"
+      ],
+      "dosage": "5-10mg/dia",
+      "administration": "Oral",
+      "contraindications": "Estenose aórtica",
+      "safety": "Edema",
+      "mechanism": "Bloqueio Ca²⁺"
+    },
+    "C20H24N2O7": {
+      "formula": "C20H24N2O7",
+      "name": "Nisoldipino",
+      "category": "BCC",
+      "uses": [
+        "HAS",
+        "Angina"
+      ],
+      "dosage": "20-40mg/dia",
+      "administration": "Oral",
+      "contraindications": "Estenose aórtica",
+      "safety": "Edema",
+      "mechanism": "Bloqueio Ca²⁺"
+    },
+    "C26H28N2O6": {
+      "formula": "C26H28N2O6",
+      "name": "Lacidipino",
+      "category": "BCC",
+      "uses": [
+        "HAS"
+      ],
+      "dosage": "2-4mg/dia",
+      "administration": "Oral",
+      "contraindications": "Estenose aórtica",
+      "safety": "Edema",
+      "mechanism": "Bloqueio Ca²⁺"
+    },
+    "C36H41N3O6": {
+      "formula": "C36H41N3O6",
+      "name": "Lercanidipino",
+      "category": "BCC",
+      "uses": [
+        "HAS"
+      ],
+      "dosage": "10-20mg/dia",
+      "administration": "Oral",
+      "contraindications": "Estenose aórtica",
+      "safety": "Edema",
+      "mechanism": "Bloqueio Ca²⁺"
+    },
+    "C7H8ClN3O4S2": {
+      "formula": "C7H8ClN3O4S2",
+      "name": "Hidroclorotiazida",
+      "category": "Diurético tiazídico",
+      "uses": [
+        "HAS",
+        "Edema"
+      ],
+      "dosage": "12,5-50mg/dia",
+      "administration": "Oral",
+      "contraindications": "Anúria",
+      "safety": "Hipocalemia, hiperuricemia",
+      "mechanism": "Inibição NaCl túbulo distal"
+    },
+    "C12H11ClN2O5S": {
+      "formula": "C12H11ClN2O5S",
+      "name": "Furosemida",
+      "category": "Diurético de alça",
+      "uses": [
+        "Edema agudo pulmão",
+        "ICC"
+      ],
+      "dosage": "20-600mg/dia",
+      "administration": "Oral, IV",
+      "contraindications": "Anúria",
+      "safety": "Hipocalemia, ototoxicidade",
+      "mechanism": "Inibição NKCC2"
+    },
+    "C24H32O4": {
+      "formula": "C24H32O4",
+      "name": "Espironolactona",
+      "category": "Diurético poupador K+",
+      "uses": [
+        "ICC",
+        "Hiperaldosteronismo"
+      ],
+      "dosage": "25-200mg/dia",
+      "administration": "Oral",
+      "contraindications": "Hipercalemia",
+      "safety": "Hipercalemia, ginecomastia",
+      "mechanism": "Antagonista aldosterona"
+    },
+    "C17H20N2O5S": {
+      "formula": "C17H20N2O5S",
+      "name": "Bumetanida",
+      "category": "Diurético de alça",
+      "uses": [
+        "Edema",
+        "ICC"
+      ],
+      "dosage": "0,5-2mg/dia",
+      "administration": "Oral, IV",
+      "contraindications": "Anúria",
+      "safety": "Hipocalemia",
+      "mechanism": "Inibição NKCC2"
+    },
+    "C14H11ClN2O4S": {
+      "formula": "C14H11ClN2O4S",
+      "name": "Clortalidona",
+      "category": "Diurético tiazídico-like",
+      "uses": [
+        "HAS"
+      ],
+      "dosage": "12,5-25mg/dia",
+      "administration": "Oral",
+      "contraindications": "Anúria",
+      "safety": "Hipocalemia",
+      "mechanism": "Inibição NaCl"
+    },
+    "C6H8ClN7": {
+      "formula": "C6H8ClN7",
+      "name": "Amilorida",
+      "category": "Diurético poupador K+",
+      "uses": [
+        "HAS combinado"
+      ],
+      "dosage": "5-10mg/dia",
+      "administration": "Oral",
+      "contraindications": "Hipercalemia",
+      "safety": "Hipercalemia",
+      "mechanism": "Bloqueio canal Na+ epitelial"
+    },
+    "C12H11N7": {
+      "formula": "C12H11N7",
+      "name": "Triamtereno",
+      "category": "Diurético poupador K+",
+      "uses": [
+        "HAS combinado"
+      ],
+      "dosage": "50-100mg/dia",
+      "administration": "Oral",
+      "contraindications": "Hipercalemia",
+      "safety": "Hipercalemia, cálculos",
+      "mechanism": "Bloqueio canal Na+"
+    },
+    "C16H16ClN3O3S": {
+      "formula": "C16H16ClN3O3S",
+      "name": "Indapamida",
+      "category": "Diurético tiazídico-like",
+      "uses": [
+        "HAS"
+      ],
+      "dosage": "1,5-2,5mg/dia",
+      "administration": "Oral",
+      "contraindications": "Anúria",
+      "safety": "Hipocalemia",
+      "mechanism": "Inibição NaCl + vasodilatação"
+    }
+  },
+  "bio": {
+    "C6H12O6": {
+      "formula": "C6H12O6",
+      "name": "Galactose",
+      "category": "Monossacarídeo",
+      "uses": [
+        "Energia",
+        "Síntese lactose"
+      ],
+      "dosage": "Fisiológico",
+      "administration": "Oral",
+      "contraindications": "Galactosemia",
+      "safety": "Catarata",
+      "mechanism": "Metabolismo glicose"
+    },
+    "O2": {
+      "formula": "O2",
+      "name": "Oxigênio",
+      "category": "Gás",
+      "uses": [
+        "Respiração celular",
+        "Hipóxia"
+      ],
+      "dosage": "1-15 L/min",
+      "administration": "Inalatório",
+      "contraindications": "Prematuridade (retinopatia)",
+      "safety": "Toxicidade O₂ >60%",
+      "mechanism": "Fosforilação oxidativa"
+    },
+    "CO2": {
+      "formula": "CO2",
+      "name": "Dióxido de Carbono",
+      "category": "Gás",
+      "uses": [
+        "Metabolismo",
+        "Equilíbrio ácido-base"
+      ],
+      "dosage": "Fisiológico",
+      "administration": "Endógeno",
+      "contraindications": "Hipercapnia",
+      "safety": "Acidose respiratória",
+      "mechanism": "Produto metabolismo"
+    },
+    "C3H8O3": {
+      "formula": "C3H8O3",
+      "name": "Glicerol",
+      "category": "Álcool",
+      "uses": [
+        "Energia",
+        "Osmótico"
+      ],
+      "dosage": "Variável",
+      "administration": "Oral, IV",
+      "contraindications": "Desidratação",
+      "safety": "Seguro",
+      "mechanism": "Gliconeogênese"
+    },
+    "C12H22O11": {
+      "formula": "C12H22O11",
+      "name": "Lactose",
+      "category": "Dissacarídeo",
+      "uses": [
+        "Energia",
+        "Leite"
+      ],
+      "dosage": "Variável",
+      "administration": "Oral",
+      "contraindications": "Intolerância lactose",
+      "safety": "Diarreia",
+      "mechanism": "Glicose + Galactose"
+    },
+    "C6H14O6": {
+      "formula": "C6H14O6",
+      "name": "Sorbitol",
+      "category": "Poliol",
+      "uses": [
+        "Adoçante",
+        "Laxante"
+      ],
+      "dosage": "Variável",
+      "administration": "Oral",
+      "contraindications": "Intolerância",
+      "safety": "Diarreia osmótica",
+      "mechanism": "Laxante osmótico"
+    },
+    "C5H10O5": {
+      "formula": "C5H10O5",
+      "name": "Ribose",
+      "category": "Pentose",
+      "uses": [
+        "Síntese ATP",
+        "DNA/RNA"
+      ],
+      "dosage": "Fisiológico",
+      "administration": "Endógeno",
+      "contraindications": "Raras",
+      "safety": "Seguro",
+      "mechanism": "Componente nucleotídeos"
+    }
+  },
+  "total": 56,
+  "metadata": {
+    "pharma_count": 49,
+    "bio_count": 7,
+    "fields": [
+      "formula",
+      "name",
+      "category",
+      "uses",
+      "dosage",
+      "administration",
+      "contraindications",
+      "safety",
+      "mechanism"
+    ]
+  }
+}
