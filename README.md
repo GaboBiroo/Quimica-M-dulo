@@ -4,7 +4,7 @@
 
 ![Módulo Logo](https://img.shields.io/badge/Centro_Universitário-Módulo-00A859?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-2.3+-000000?style=for-the-badge&logo=flask&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-3.0-000000?style=for-the-badge&logo=flask&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
 
 **Aplicação web interativa para visualização de estruturas atômicas e moleculares**
@@ -60,7 +60,7 @@ Projeto acadêmico desenvolvido para o **Centro Universitário Módulo** que per
 
 ### Backend
 - **Python 3.10+**
-- **Flask 2.3** - Framework web
+- **Flask 3.0.0** - Framework web
 - **JSON** - Armazenamento de dados
 
 ### Frontend
@@ -144,32 +144,37 @@ Veja o guia completo em [`DEPLOY.md`](DEPLOY.md)
 
 ```
 projeto-quimica/
-├── app.py                      # Aplicação Flask principal
-├── periodic_table.py           # Dados da tabela periódica
-├── chemistry_engine.py         # Lógica de combinação química
-├── requirements.txt            # Dependências Python
-├── README.md                   # Este arquivo
-├── DEPLOY.md                   # Guia de deploy
+├── app.py                      # Servidor Flask principal (rotas e APIs)
+├── periodic_table.py           # Engine de leitura e dados estruturais da tabela periódica
+├── chemistry_engine.py         # Algoritmo de cruzamento e identificação de ligações químicas
+├── requirements.txt            # Dependências Python (Flask e Werkzeug)
+├── README.md                   # Este arquivo de documentação
+├── DEPLOY.md                   # Instruções passo a passo para deploy no PythonAnywhere
+├── GIT-COMANDOS.md              # Lista de comandos úteis para controle de versão
 ├── .gitignore                  # Arquivos ignorados pelo Git
 │
 ├── templates/
-│   └── index.html             # Template HTML principal
+│   └── index.html             # Template HTML principal do painel interativo
 │
 ├── static/
 │   ├── css/
-│   │   ├── styles.css         # Estilos principais
-│   │   └── canvas-ampliado.css # Estilos do canvas
+│   │   ├── styles.css         # Estilos da tabela periódica e interface
+│   │   └── canvas-ampliado.css # Estilos para visualização ampliada do átomo
 │   │
 │   └── js/
-│       ├── app.js             # Lógica principal
-│       ├── visualizer.js      # Visualizações 2D
-│       ├── particles.js       # Animação de fundo
-│       ├── history.js         # Histórico de combinações
-│       └── share.js           # Compartilhamento
+│       ├── app.js             # Lógica e controle de requisições AJAX
+│       ├── visualizer.js      # Algoritmo de renderização 2D no Canvas HTML5
+│       ├── particles.js       # Efeito visual de partículas no background
+│       ├── history.js         # Manipulação de combinações anteriores salvas
+│       └── share.js           # Funções de compartilhamento de compostos
 │
-└── data/
-    ├── compounds.json         # Base de compostos
-    └── biomedical.json        # Dados biomédicos
+└── Base de Dados & Scripts de Carga (Raiz):
+    ├── all_compounds.json          # 2.7MB de compostos químicos binários estruturados
+    ├── final_600_complete.json     # Compostos categorizados por uso farmacêutico e biomédico
+    ├── expand_to_600.py            # Script para expansão da base de combinações
+    ├── generate_elements.py        # Geração de dados de elementos com propriedades estendidas
+    ├── organic_chemistry.py        # Regras de ligações e nomenclatura para química orgânica
+    └── test_combinations.py        # Script de testes unitários locais para a lógica de combinação
 ```
 
 ---
